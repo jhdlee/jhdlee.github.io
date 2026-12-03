@@ -2,33 +2,31 @@
 layout: about
 title: about
 permalink: /
-subtitle: <a href='#'>Affiliations</a>. Address. Contacts. Motto. Etc.
+subtitle: Ph.D. Candidate in Computer Science, <a href='https://www.stanford.edu/'>Stanford University</a>
 
 profile:
   align: right
-  image: prof_pic.jpg
-  image_circular: false # crops the image to make it circular
+  image: prof_pic.jpg # put your photo at assets/img/prof_pic.jpg
+  image_circular: false
   more_info: >
-    <p>555 your office number</p>
-    <p>123 your address street</p>
-    <p>Your City, State 12345</p>
+    <p>Department of Computer Science</p>
+    <p>Stanford University</p>
+    <p>hdlee [at] stanford [dot] edu</p>
 
-selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
+selected_papers: true # lists papers marked selected={true} in _bibliography/papers.bib
+social: true # shows the icons from _data/socials.yml at the bottom of the page
 
 announcements:
-  enabled: true # includes a list of news items
-  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
+  enabled: false # no news section
 
 latest_posts:
-  enabled: true
-  scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
-  limit: 3 # leave blank to include all the blog posts
+  enabled: false # no blog
 ---
 
-Write your biography here. Tell the world about yourself. Link to your favorite [subreddit](https://www.reddit.com). You can put a picture in, too. The code is already in, just name your picture `prof_pic.jpg` and put it in the `img/` folder.
+I am a Ph.D. candidate in Computer Science at Stanford University, advised by [Scott Linderman](https://lindermanlab.github.io/) and [Emily Fox](https://emilybfox.su.domains/), and a Ketterer-Vorwald Stanford Interdisciplinary Graduate Fellow. My research is on **sequence modeling**: building models of sequential data that are principled, efficient, and interpretable, and using them to study both language models and the brain.
 
-Put your address / P.O. box / other info right below your picture. You can also disable any of these elements by editing `profile` property of the YAML header of your `_pages/about.md`. Edit `_bibliography/papers.bib` and Jekyll will render your [publications page](/al-folio/publications/) automatically.
+Recently, I have worked on teaching language models to reason in latent space, understanding why ambiguous next-token distributions are hard for language models to learn, designing recurrent architectures with better associative recall, and parallelizing sequential computation. In neuroscience, I develop probabilistic state-space models that capture long-timescale dynamics and track representational drift in neural recordings.
 
-Link to your social media connections, too. This theme is set up to use [Font Awesome icons](https://fontawesome.com/) and [Academicons](https://jpswalsh.github.io/academicons/), like the ones below. Add your Facebook, Twitter, LinkedIn, Google Scholar, or just disable all of them.
+Before Stanford, I received my M.S. and B.S. in Computer Science from Columbia University, where I was advised by [Liam Paninski](https://sites.stat.columbia.edu/liam/) and [David Knowles](https://davidaknowles.github.io/) and worked on spike localization, motion correction, and reproducibility in large-scale electrophysiology with the International Brain Laboratory. I also did research at Seoul National University with [U Kang](https://datalab.snu.ac.kr/~ukang/) on efficient neural networks and with [Byoung-Tak Zhang](https://bi.snu.ac.kr/members/byoung-tak-zhang.html) on video understanding.
+
+My CV is available [here](/assets/pdf/HyunDongLee_CV.pdf).

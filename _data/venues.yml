@@ -1,9 +1,23 @@
-"AJP":
-  url: https://aapt.scitation.org/journal/ajp
-  color: "#00369f"
-
-"PhysRev":
-  url: https://journals.aps.org/
-
-"Vision":
-  color: "#009f36"
+# Colors for the venue badges shown next to each publication (keys must match `abbr` in papers.bib)
+"NeurIPS":
+  color: "#4b2e83"
+"COLM":
+  color: "#00629b"
+"TMLR":
+  color: "#00629b"
+"Neural Comput.":
+  color: "#8c1515"
+"eLife":
+  color: "#087acc"
+"KAIS":
+  color: "#2e7d32"
+"PLOS ONE":
+  color: "#2e7d32"
+"ECCVW":
+  color: "#2e7d32"
+"arXiv":
+  color: "#b31b1b"
+"bioRxiv":
+  color: "#b31b1b"
+"Preprint":
+  color: "#6c757d"
