@@ -2,12 +2,12 @@
 # Site settings
 # -----------------------------------------------------------------------------
 
-title: blank # the website title (if blank, full name will be used instead)
-first_name: Hyun Dong
+title: Hyun Dong Lee # the website title (if blank, full name will be used instead)
+# The theme bolds first_name in the page title, so the whole name goes in last_name to keep it unbolded.
+first_name:
 middle_name:
-last_name: Lee
-contact_note: >
-  Email is the best way to reach me.
+last_name: Hyun Dong Lee
+contact_note: # left empty: no note under the social icons
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   Hyun Dong Lee, Ph.D. candidate in Computer Science at Stanford University. Research on sequence modeling, probabilistic modeling, language models, and computational neuroscience.
 footer_text: >
@@ -142,7 +142,7 @@ lsi: false # produce an index for related posts
 
 # Pagination
 pagination:
-  enabled: true
+  enabled: false
 
 related_blog_posts:
   enabled: true
@@ -172,17 +172,7 @@ disqus_shortname: al-folio # put your disqus shortname
 # If you have blog posts published on medium.com or other external sources,
 # you can display them in your blog by adding a link to the RSS feed.
 # Optional: Set default categories and tags for posts from each source.
-external_sources:
-  - name: medium.com
-    rss_url: https://medium.com/@al-folio/feed
-    categories: [external-posts]
-    tags: [medium]
-  - name: Google Blog
-    posts:
-      - url: https://blog.google/technology/ai/google-gemini-update-flash-ai-assistant-io-2024/
-        published_date: 2024-05-14
-    categories: [external-posts]
-    tags: [google]
+external_sources: []
 
 # -----------------------------------------------------------------------------
 # Newsletter
@@ -231,6 +221,9 @@ include: ["_pages"]
 exclude:
   - AGENTS.md
   - al-folio-upgrade-report.md
+  - assets/jupyter/
+  - assets/plotly/
+  - assets/html/relativity.html
   - bin/
   - CLAUDE.md
   - Dockerfile
@@ -244,9 +237,23 @@ exclude:
   - package.json
   - package-lock.json
   - _pages/about_einstein.md
+  - _pages/blog.md
+  - _pages/books.md
+  - _pages/cv.md
+  - _pages/dropdown.md
+  - _pages/news.md
+  - _pages/plugins.md
+  - _pages/profiles.md
+  - _pages/projects.md
+  - _pages/repositories.md
+  - _pages/teaching.md
   - purgecss.config.js
   - README.md
+  - SETUP.md
+  - setup.sh
+  - test/
   - readme_preview/
+  - requirements.txt
   - gems/
   - migrations/
   - vendor
@@ -423,7 +430,7 @@ max_author_limit: 3 # leave blank to always show all authors
 more_authors_animation_delay: 10 # more authors are revealed on click using animation; smaller delay means faster animation
 
 # Enables publication thumbnails. If disabled, none of the publications will display thumbnails, even if specified in the bib entry.
-enable_publication_thumbnails: true
+enable_publication_thumbnails: false # no venue labels next to publications (the venue is already in each entry)
 
 # -----------------------------------------------------------------------------
 # Jekyll Link Attributes
@@ -443,7 +450,7 @@ external_links:
 # MAKE SURE imagemagick is installed and on your PATH before enabling imagemagick. In a terminal, run:
 #   convert -version
 imagemagick:
-  enabled: true # enables responsive images for your site (recommended, see https://github.com/alshedivat/al-folio/issues/537)
+  enabled: false # The About page displays the supplied JPEG directly.
   widths:
     - 480
     - 800

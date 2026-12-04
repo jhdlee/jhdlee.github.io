@@ -1,20 +1,12 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
-subtitle: Ph.D. Candidate in Computer Science, <a href='https://www.stanford.edu/'>Stanford University</a>
+subtitle: Ph.D. Candidate in Computer Science, Stanford University<br>hdlee [at] stanford [dot] edu
 
-profile:
-  align: right
-  image: prof_pic.jpg # put your photo at assets/img/prof_pic.jpg
-  image_circular: false
-  more_info: >
-    <p>Department of Computer Science</p>
-    <p>Stanford University</p>
-    <p>hdlee [at] stanford [dot] edu</p>
-
-selected_papers: true # lists papers marked selected={true} in _bibliography/papers.bib
-social: true # shows the icons from _data/socials.yml at the bottom of the page
+# The photo is placed in the text below (instead of the theme's profile box) so its size can be set directly.
+selected_papers: false # no selected publications on the home page
+social: false # text links at the bottom of the page instead of icons
 
 announcements:
   enabled: false # no news section
@@ -23,10 +15,31 @@ latest_posts:
   enabled: false # no blog
 ---
 
-I am a Ph.D. candidate in Computer Science at Stanford University, advised by [Scott Linderman](https://lindermanlab.github.io/) and [Emily Fox](https://emilybfox.su.domains/), and a Ketterer-Vorwald Stanford Interdisciplinary Graduate Fellow. My research is on **sequence modeling**: building models of sequential data that are principled, efficient, and interpretable, and using them to study both language models and the brain.
+<style>.post-header h1, .post-title { font-size: 2rem; }</style>  <!-- slightly smaller name at the top of the page -->
 
-Recently, I have worked on teaching language models to reason in latent space, understanding why ambiguous next-token distributions are hard for language models to learn, designing recurrent architectures with better associative recall, and parallelizing sequential computation. In neuroscience, I develop probabilistic state-space models that capture long-timescale dynamics and track representational drift in neural recordings.
+<div style="float: right; width: 200px; max-width: 40%; margin: 0 0 1rem 1.75rem;">
+  <img src="/assets/img/prof_pic.jpg" alt="Hyun Dong Lee" style="width: 100%; height: auto; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.12);">
+</div>
 
-Before Stanford, I received my M.S. and B.S. in Computer Science from Columbia University, where I was advised by [Liam Paninski](https://sites.stat.columbia.edu/liam/) and [David Knowles](https://davidaknowles.github.io/) and worked on spike localization, motion correction, and reproducibility in large-scale electrophysiology with the International Brain Laboratory. I also did research at Seoul National University with [U Kang](https://datalab.snu.ac.kr/~ukang/) on efficient neural networks and with [Byoung-Tak Zhang](https://bi.snu.ac.kr/members/byoung-tak-zhang.html) on video understanding.
+<!-- justified bio text, no hyphenation -->
+<div markdown="1" style="text-align: justify;">
 
-My CV is available [here](/assets/pdf/HyunDongLee_CV.pdf).
+I am a final-year Ph.D. candidate in Computer Science at Stanford University, advised by [Scott Linderman](https://lindermanlab.github.io/) and [Emily Fox](https://emilybfox.su.domains/). I am grateful to be supported by the Ketterer-Vorwald Stanford Interdisciplinary Graduate Fellowship.
+
+Many real-world datasets in science and AI unfold over time, from neural activity, animal behavior, and protein dynamics in cells to video and language. My goal is to build models that learn from such data and reveal how the underlying systems work, often by incorporating structure that makes them more expressive, efficient, and interpretable. I work toward this goal along two complementary lines:
+
+- **Building and understanding sequence models**: I develop architectures and training methods that make sequence models more expressive and efficient, from recurrent layers with stronger in-context recall ([COLM 2026](https://arxiv.org/abs/2609.39034)) to language models that reason in latent space (under review), and analyze how to parallelize sequential computation ([TMLR 2026](https://arxiv.org/abs/2509.21716)). I also study what limits these models, such as the curse of ambiguity ([NeurIPS 2026 Spotlight](https://arxiv.org/abs/2608.15448)) that makes ambiguous next-token distributions hard to learn.
+- **Advancing scientific discovery with sequence models**: I design models that turn complex scientific data into insight, from segmenting animal behavior and neural activity into interpretable states ([NeurIPS 2023](https://arxiv.org/abs/2306.03291)) to tracking how neural representations drift across recording sessions ([Neural Computation 2026](https://pubmed.ncbi.nlm.nih.gov/43057302/)). I have also contributed to brain–computer interfaces that restore communication by decoding speech from brain activity ([Brain-to-Text Benchmark ’24](https://arxiv.org/abs/2412.17227)).
+
+Both lines of work have roots in my research before Stanford. During my time at Columbia University, I was fortunate to be advised by [Liam Paninski](https://sites.stat.columbia.edu/liam/) and [David Knowles](https://davidaknowles.github.io/), working on spike sorting and reproducibility in large-scale electrophysiology with the International Brain Laboratory. At Seoul National University, I had wonderful research experiences with [U Kang](https://datalab.snu.ac.kr/~ukang/) on model compression and with [Byoung-Tak Zhang](https://bi.snu.ac.kr/members/byoung-tak-zhang.html) on video understanding.
+
+</div>
+
+<div style="clear: both;"></div>
+
+<p style="margin-top: 2.5rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem 2.25rem; font-size: 1.1rem;">
+  <a href="https://scholar.google.com/citations?user=SWPcr1cAAAAJ">Google Scholar</a>
+  <a href="https://x.com/hyundongleee">X</a>
+  <a href="https://www.linkedin.com/in/hyundongleee/">LinkedIn</a>
+  <a href="/assets/pdf/HyunDongLee_CV.pdf">CV</a>
+</p>
