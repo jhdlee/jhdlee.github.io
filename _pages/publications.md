@@ -13,6 +13,7 @@ nav_order: 3
   .publications h2.bibliography {
     float: left; clear: both; width: 4rem;
     margin: 0; padding: 0; border: none;
+    color: var(--global-text-color);
     text-align: left; font-size: 1.1rem; font-weight: 400; line-height: 1.6;
   }
   .publications ol.bibliography { margin-left: 5.5rem; margin-bottom: 2rem; }

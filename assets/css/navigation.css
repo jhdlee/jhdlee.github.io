@@ -16,4 +16,8 @@
   .navbar-actions {
     margin-inline-start: 0.75rem;
   }
+
+  #light-toggle > i {
+    transform: translateY(-2px);
+  }
 }

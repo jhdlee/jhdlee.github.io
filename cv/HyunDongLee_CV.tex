@@ -1,0 +1,202 @@
+\documentclass[11pt]{article}
+% Compile with pdfLaTeX (e.g., on Overleaf).
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}                 % Times
+\usepackage[letterpaper,top=0.5in,bottom=0.7in,left=0.65in,right=0.65in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{amssymb}
+\usepackage{graphicx}                  % \scalebox for the marker                  % \square marker for reference lists
+\usepackage{needspace}               % keeps an entry from splitting across pages
+\usepackage{fontawesome5}              % icons: \faEnvelope, \faGlobe, ...
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\hypersetup{pdftitle={Hyun Dong Lee - CV}, pdfauthor={Hyun Dong Lee}}
+
+\usepackage{fancyhdr}
+\usepackage{lastpage}                  % total page count for the footer
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\cfoot{\small\color{rulegray}\thepage\ of \pageref*{LastPage}}
+\setlength{\parindent}{0pt}
+\definecolor{iconblue}{RGB}{52,86,160}
+\definecolor{rulegray}{RGB}{110,110,110}
+
+% ---------- Section headings: bold caps, thin gray rule, more air above ----------
+\titleformat{\section}{\needspace{4\baselineskip}\large\bfseries}{}{0pt}{}[\vspace{-3pt}{\color{rulegray}\titlerule}]
+\titlespacing*{\section}{0pt}{13pt}{5pt}
+
+% ---------- Helpers ----------
+% \entry{Institution}{Dates}{Role}
+\newcommand{\entry}[3]{\needspace{4\baselineskip}%
+  \textbf{#1} \hfill #2\\
+  \textit{#3}\par}
+% \degree{Degree}{School}{Date}
+\newcommand{\degree}[3]{\needspace{3\baselineskip}%
+  \textbf{#1}, #2 \hfill #3\par}
+\newcommand{\dated}[2]{#1 \hfill #2\par}
+\newcommand{\me}{\textbf{Hyun Dong Lee}}
+\newcommand{\icon}[1]{\textcolor{iconblue}{#1}}
+\newcommand{\eqnote}{\hfill\normalfont\small\raisebox{3pt}{\textit{*equal contribution}}}
+\newcommand{\gap}{\vspace{4pt}}
+
+\setlist[itemize]{leftmargin=1.4em,topsep=2pt,itemsep=1pt,parsep=0pt,label=\textbullet}
+% Reference lists (publications, preprints, abstracts, patent): hollow-square markers
+\newcommand{\refmark}{\raisebox{0.4ex}{\scalebox{0.55}{$\square$}}}  % change 0.55 to resize
+\newenvironment{pubs}{\begin{itemize}[label=\refmark,leftmargin=1.5em,itemsep=7pt,topsep=0pt,parsep=0pt]}{\end{itemize}}
+\newenvironment{refs}{\begin{pubs}}{\end{pubs}}
+
+\linespread{1.04}  % slightly airier lines; adjust to fill pages
+\begin{document}
+% full-width (justified) text, no hyphenation (like MS Word)
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\setlength{\emergencystretch}{3em}  % stretches word spacing instead of overflowing the margin
+
+% ======================= HEADER =======================
+{\fontsize{17}{19}\selectfont\bfseries Hyun Dong Lee}\par
+\vspace{1pt}
+Ph.D. Candidate in Computer Science, Stanford University\par
+\vspace{1pt}
+\icon{\faEnvelope}~\href{mailto:hdlee@stanford.edu}{hdlee@stanford.edu} \qquad
+\icon{\faGlobe}~\href{https://jhdlee.github.io}{jhdlee.github.io} \qquad
+\icon{\faGraduationCap}~\href{https://scholar.google.com/citations?user=SWPcr1cAAAAJ}{Google Scholar}\par
+\vspace{1pt}
+{\fontsize{10.5}{12.6}\selectfont\textbf{Research Interests:} Sequence modeling, probabilistic machine learning, language models, computational neuroscience\par}
+
+% ======================= EDUCATION =======================
+\section{EDUCATION}
+
+\degree{Ph.D. in Computer Science}{Stanford University}{Expected 2027}
+Advisors: Prof.\ Scott Linderman and Prof.\ Emily Fox\par
+\gap
+
+\degree{M.S. in Computer Science}{Columbia University}{2022}
+Thesis: \textit{Statistical and Computational Methods for Neural Data Analysis}\\
+Advisors: Prof.\ Liam Paninski and Prof.\ David Knowles\par
+\gap
+
+\degree{B.S. in Computer Science}{Columbia University, Magna Cum Laude}{2019}
+Military service, Republic of Korea Army (2014 -- 2016)\par
+
+% ======================= RESEARCH EXPERIENCE =======================
+\section{RESEARCH EXPERIENCE}
+
+\entry{Stanford University, Department of Computer Science \& Wu Tsai Neurosciences Institute}{Sep.\ 2022 -- Present}
+      {Ph.D. Candidate, Prof.\ Scott Linderman and Prof.\ Emily Fox}
+\begin{itemize}
+  \item Developed \textbf{Echo} (under review), which teaches language models to reason in latent space by self-distilling their own chain of thought, outperforming prior latent methods and running far faster than explicit reasoning
+  \item Co-identified the \textbf{``curse of ambiguity''} (NeurIPS 2026 Spotlight): in theory and practice, language models need more capacity, larger embeddings, longer training, and more data to learn ambiguous next-token distributions
+  \item Designed \textbf{Switching Linear Attention} (COLM 2026), a recurrent language model architecture based on mixtures of linear regressions for improved associative recall capabilities
+  \item Developed \textbf{Stiefel manifold dynamical systems} (Neural Computation 2026), time-varying state-space models that track representational drift with a smoothly changing mapping from latent dynamics to neurons
+  \item Co-developed a \textbf{unifying framework for fixed-point methods for parallelizing sequential models} (TMLR 2026), casting them as linear dynamical systems and characterizing when each converges quickly
+  \item Introduced \textbf{switching autoregressive low-rank tensor models} (NeurIPS 2023), probabilistic models that capture long-timescale dependencies with fewer parameters while keeping inference exact and simple
+\end{itemize}
+\gap
+
+\entry{Columbia University, Center for Theoretical Neuroscience}{Sep.\ 2020 -- May 2022}
+      {Graduate Student Researcher, Prof.\ Liam Paninski}
+\begin{itemize}
+  \item Co-developed \textbf{three-dimensional spike localization and point-cloud registration} methods (NeurIPS 2021) to track probe drift more accurately than traditional template-based methods
+  \item Built \textbf{multi-task neural network models for a multi-lab consortium study on reproducibility} (eLife 2025), quantifying how much neural activity is explained by task, behavior, and lab-specific variables
+\end{itemize}
+\gap
+
+\entry{Seoul National University, Department of Computer Science and Engineering}{Jul.\ 2019 -- Jul.\ 2020}
+      {Researcher, Prof.\ U Kang}
+\begin{itemize}
+  \item Developed \textbf{AUBER} (PLOS ONE 2021), a method that leverages reinforcement learning to regularize BERT by automatically finding the optimal pruning policy
+  \item Co-developed \textbf{FALCON} (KAIS 2023), which approximates convolution kernels via an extended Hadamard product
+\end{itemize}
+\gap
+
+\entry{Seoul National University, Department of Computer Science and Engineering}{Jun.\ 2018 -- Aug.\ 2018}
+      {Research Intern, Prof.\ Byoung-Tak Zhang}
+\begin{itemize}
+  \item Contributed to a \textbf{multi-label video classification network} (ECCV Workshops 2018) that predicts new labels from the video and previously observed labels, with a team that placed 5th in the YouTube-8M Kaggle challenge
+\end{itemize}
+
+\newpage  % Research Experience stays on page 1; page 2 starts with Fellowships
+% ======================= AWARDS =======================
+\section{FELLOWSHIPS \& HONORS}
+
+\dated{Ketterer-Vorwald Stanford Interdisciplinary Graduate Fellowship, Stanford University}{2024 -- 2027}
+\dated{NeuroTech Training Program Trainee, Stanford University}{2024 -- 2026}
+\dated{Tau Beta Pi Engineering Honor Society, Columbia University}{2017}
+
+% ======================= PUBLICATIONS =======================
+\section{PUBLICATIONS \eqnote}
+
+\begin{pubs}
+  \item Nicolas Zucchet, \me, and Scott W. Linderman. Language Models Suffer from a Curse of Ambiguity. \textit{Advances in Neural Information Processing Systems (NeurIPS)}, 2026. \textbf{(Spotlight)}
+  \item \me, Xavier Gonzalez, Nicolas Zucchet, E. Kelly Buchanan, Emily B. Fox, and Scott W. Linderman. Switching Linear Attention. \textit{Conference on Language Modeling (COLM)}, 2026.
+  \item \me, Aditi Jha, Stephen E. Clarke, Michael P. Silvernagel, Paul Nuyujukian, and Scott W. Linderman. Stiefel Manifold Dynamical Systems for Tracking Representational Drift. \textit{Neural Computation}, 2026.
+  \item Xavier Gonzalez*, E. Kelly Buchanan*, \me, Jerry Liu, Ke Alexander Wang, David M. Zoltowski, Leo Kozachkov, Christopher R\'e, and Scott W. Linderman. A Unifying Framework for Parallelizing Sequential Models with Linear Dynamical Systems. \textit{Transactions on Machine Learning Research (TMLR)}, 2026.
+  \item International Brain Laboratory, Kush Banga, Julius Benson, Jai Bhagat, Dan Biderman, Daniel Birman, Niccol\`o Bonacchi, Sebastian A. Bruijns, E. Kelly Buchanan, Robert A. A. Campbell, Matteo Carandini, Ga\"elle A. Chapuis, Anne K. Churchland, M. Felicia Davatolhagh, \me, Mayo Faulkner, Berk Ger\c{c}ek, Fei Hu, Julia Huntenburg, Cole Lincoln Hurwitz, Anup Khanal, Christopher Krasniak, Petrina Lau, Christopher Langfield, Nancy Mackenzie, Guido T. Meijer, Nathaniel J. Miska, Zeinab Mohammadi, Jean-Paul Noel, Liam Paninski, Alejandro Pan-Vazquez, Cyrille Rossant, Noam Roth, Michael Schartner, Karolina Z. Socha, Nicholas A. Steinmetz, Karel Svoboda, Marsa Taheri, Anne E. Urai, Shuqi Wang, Miles Wells, Steven J. West, Matthew R. Whiteway, Olivier Winter, Ilana B. Witten, and Yizi Zhang. Reproducibility of In Vivo Electrophysiological Measurements in Mice. \textit{eLife}, 2025.
+  \item \me, Andrew Warrington, Joshua I. Glaser, and Scott W. Linderman. Switching Autoregressive Low-Rank Tensor Models. \textit{Advances in Neural Information Processing Systems (NeurIPS)}, 2023.
+  \item Jun-Gi Jang*, Chun Quan*, \me, and U Kang. FALCON: Lightweight and Accurate Convolution Based on Depthwise Separable Convolution. \textit{Knowledge and Information Systems (KAIS)}, 2023.
+  \item Julien Boussard*, Erdem Varol*, \me, Nishchal Dethe, and Liam Paninski. Three-Dimensional Spike Localization and Improved Motion Correction for Neuropixels Recordings. \textit{Advances in Neural Information Processing Systems (NeurIPS)}, 2021.
+  \item \me*, Seongmin Lee*, and U Kang. AUBER: Automated BERT Regularization. \textit{PLOS ONE}, 2021.
+  \item Eun-Sol Kim, Kyoung-Woon On, Jongseok Kim, Yu-Jung Heo, Seong-Ho Choi, \me, and Byoung-Tak Zhang. Temporal Attention Mechanism with Conditional Inference for Large-Scale Multi-Label Video Classification. \textit{European Conference on Computer Vision (ECCV) Workshops}, 2018.
+\end{pubs}
+
+% ======================= UNDER REVIEW =======================
+\section{UNDER REVIEW \eqnote}
+
+\begin{refs}
+  \item Seungwook Han*, \me*, Scott W. Linderman, Pulkit Agrawal, and Emily B. Fox. Learning to Echo Chain of Thought in Latent Space via Self-Distillation. \textit{Under review}, 2026.
+\end{refs}
+
+% ======================= PREPRINTS =======================
+\section{PREPRINTS \eqnote}
+
+\begin{refs}
+  \item Francis R. Willett, Jingyuan Li, Trung Le, Chaofei Fan, Mingfei Chen, Eli Shlizerman, Yue Chen, Xin Zheng, Tatsuo S. Okubo, Tyler Benster, \me, Maxwell Kounga, E. Kelly Buchanan, David M. Zoltowski, Scott W. Linderman, and Jaimie M. Henderson. Brain-to-Text Benchmark '24: Lessons Learned. \textit{arXiv}, 2024.
+  \item Julien Boussard*, Charlie Windolf*, Cole Hurwitz*, \me, Han Yu, Olivier Winter, and Liam Paninski. DARTsort: A Modular Drift Tracking Spike Sorter for High-Density Multi-Electrode Probes. \textit{bioRxiv}, 2023.
+\end{refs}
+
+% ======================= TECHNICAL REPORTS =======================
+\section{TECHNICAL REPORTS}
+
+\begin{refs}
+  \item International Brain Laboratory, Kush Banga, Julien Boussard, Ga\"elle A. Chapuis, Mayo Faulkner, Kenneth D. Harris, Julia M. Huntenburg, Cole Hurwitz, \me, Liam Paninski, Cyrille Rossant, Noam Roth, Nicholas A. Steinmetz, Charlie Windolf, and Olivier Winter. Spike Sorting Pipeline for the International Brain Laboratory. \textit{Technical report},~2022.
+\end{refs}
+
+% ======================= ABSTRACTS =======================
+\section{CONFERENCE ABSTRACTS}
+
+\begin{refs}
+  \item \me, Aditi Jha, Stephen E. Clarke, Michael P. Silvernagel, Paul Nuyujukian, and Scott W. Linderman. Stiefel Manifold Dynamical Systems for Tracking Neural Drift across Sessions. \textit{Computational and Systems Neuroscience (Cosyne)}, 2025.
+  \item \me, Joshua I. Glaser, Andrew Warrington, Vladislav Susoy, Aravinthan D. T. Samuel, Liam Paninski, and Scott W. Linderman. Switching Autoregressive Low-Rank Tensor Models for Neural Dynamics. \textit{Computational and Systems Neuroscience (Cosyne)}, 2023.
+  \item Niccol\`o Bonacchi, Sebastian A. Bruijns, Ga\"elle A. Chapuis, Anne K. Churchland, Mayo Faulkner, \me, Guido T. Meijer, Liam Paninski, Noam Roth, Nicholas A. Steinmetz, Marsa Taheri, Steven J. West, Olivier Winter, and International Brain Laboratory. Reproducibility of Electrophysiological Measurements during Decision-Making. \textit{Society for Neuroscience (SfN)}, 2021.
+\end{refs}
+
+% ======================= PATENT =======================
+\section{PATENT}
+
+\begin{refs}
+  \item Seongmin Lee, \me, and U Kang. Pruning Method for Attention Head in Transformer Neural Networks for Regularization and Apparatus Thereof. \textit{Korea Patent No.\ 10-2437750}, 2022.
+\end{refs}
+
+% ======================= TALKS =======================
+\section{INVITED TALKS}
+
+\dated{``Switching Linear Attention,'' PLS AI Journal Club, Gore Lab, MIT}{Oct.\ 2026}
+
+% ======================= TEACHING =======================
+\section{TEACHING EXPERIENCE}
+
+\dated{\textbf{Teaching Assistant}, CS 230: Deep Learning, Stanford University}{Fall 2026}
+\dated{\textbf{Teaching Assistant}, CS 229B: Machine Learning for Sequence Modeling, Stanford University}{Fall 2023}
+\dated{\textbf{Teaching Assistant}, COMS 6998: Computation and the Brain, Columbia University}{Fall 2021}
+\dated{\textbf{Teaching Assistant}, COMS 4721: Machine Learning for Data Science, Columbia University}{Spring 2018}
+
+% ======================= SERVICE =======================
+\section{ACADEMIC SERVICE}
+
+\dated{\textbf{Reviewer}, Conference on Neural Information Processing Systems (NeurIPS)}{2024 -- 2026}
+\dated{\textbf{Reviewer}, International Conference on Learning Representations (ICLR)}{2024 -- 2026}
+
+\end{document}

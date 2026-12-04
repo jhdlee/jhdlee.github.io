@@ -29,6 +29,7 @@ bash setup.sh
 | Publications page and citation layout           | `_pages/publications.md`, `_layouts/bib.liquid` |
 | Profile photo                                   | `assets/img/prof_pic.jpg`                       |
 | Downloadable CV                                 | `assets/pdf/HyunDongLee_CV.pdf`                 |
+| CV source (compile with pdfLaTeX)               | `cv/HyunDongLee_CV.tex`                         |
 | Site title, URL and navigation settings         | `_config.yml` and page front matter             |
 
 ## Publish with GitHub Pages
