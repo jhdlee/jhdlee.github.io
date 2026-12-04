@@ -1,8 +1,7 @@
 ---
 ---
 {% comment %}
-  Local copy of al-folio-core's _layouts/bib.liquid (v1.0.15), changed only so the
-  `html` link button reads "Paper" instead of "HTML". Delete this file to go back to the theme default.
+  Site-specific changes to al-folio-core v1.0.15: show author names as text and label paper links "Paper".
 {% endcomment %}
 
 <div class="row">
@@ -88,16 +87,6 @@
             {% assign author_is_self = true %}
           {% endif %}
         {%- endif -%}
-        {% assign coauthor_url = null %}
-        {%- assign clean_last_name = author_last_name | downcase | remove_accents -%}
-        {% if site.data.coauthors[clean_last_name] %}
-          {%- for coauthor in site.data.coauthors[clean_last_name] -%}
-            {% if coauthor.firstname contains author.first %}
-              {%- assign coauthor_url = coauthor.url -%}
-              {% break %}
-            {%- endif -%}
-          {% endfor %}
-        {%- endif -%}
 
         {%- if forloop.length > 1 -%}
           {% if forloop.first == false -%}
@@ -111,15 +100,8 @@
             {{ author_last_html -}}
           </em>
         {%- else -%}
-          {%- if coauthor_url -%}
-            <a href="{{ coauthor_url }}">
-              {{- author.first }}
-              {{ author_last_html -}}
-            </a>
-          {%- else -%}
-            {{- author.first }}
-            {{ author_last_html -}}
-          {% endif %}
+          {{- author.first }}
+          {{ author_last_html -}}
         {%- endif -%}
       {% endfor %}
       {%- assign more_authors = author_array_size | minus: author_array_limit -%}
