@@ -221,9 +221,24 @@ include: ["_pages"]
 exclude:
   - AGENTS.md
   - al-folio-upgrade-report.md
-  - assets/jupyter/
-  - assets/plotly/
+  # Media and sample files shipped with the academic-site template.
+  - assets/audio/
+  - assets/bibliography/
   - assets/html/relativity.html
+  - assets/img/[0-9]*.jpg
+  - assets/img/book_covers/
+  - assets/img/prof_pic_color.png
+  - assets/img/publication_preview/
+  - assets/img/rhino.png
+  - assets/img/star-history-*.svg
+  - assets/img/template_error.png
+  - assets/json/resume.json
+  - assets/json/table_data.json
+  - assets/jupyter/
+  - assets/pdf/example_pdf.pdf
+  - assets/plotly/
+  - assets/rendercv/
+  - assets/video/
   - bin/
   - CLAUDE.md
   - Dockerfile
