@@ -219,6 +219,9 @@
           <a href="{{ entry.html | prepend: '/assets/html/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">Paper</a>
         {% endif %}
       {% endif %}
+      {% if entry.pmid %}
+        <a href="https://pubmed.ncbi.nlm.nih.gov/{{ entry.pmid }}/" class="btn btn-sm z-depth-0" role="button">PubMed</a>
+      {% endif %}
       {% if entry.pdf %}
         {% if entry.pdf contains '://' %}
           <a href="{{ entry.pdf }}" class="btn btn-sm z-depth-0" role="button">PDF</a>
